@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile App Projects Proposal 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero .date {
+            font-size: 18px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 60px 40px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-alt {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .section-title {
+            font-size: 42px;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            animation: expandWidth 1s ease-out;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 100px; }
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102,126,234,0.3);
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+
+        .project-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-right: 25px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .project-title {
+            flex: 1;
+        }
+
+        .project-title h2 {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .project-title .tagline {
+            font-size: 18px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .status-badge {
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .status-new {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .status-paused {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+        }
+
+        .status-proposed {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-box h4 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-box h4::before {
+            content: '✓';
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 25px;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        /* Benefits Section */
+        .benefits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .benefit-card h3 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 0 30px;
+            transition: transform 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 0 0 4px #667eea;
+            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+            75%, 100% {
+                transform: translateX(-50%) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .info-box h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.3);
+            animation: shake 0.5s ease-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .warning-box h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .warning-box h3::before {
+            content: '⚠️';
+            font-size: 32px;
+            margin-right: 15px;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            animation: zoomIn 0.6s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: white;
+            color: #667eea;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            animation: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .section-title { font-size: 32px; }
+            .project-header { flex-direction: column; text-align: center; }
+            .project-icon { margin: 0 0 20px 0; }
+            .timeline::before { left: 30px; }
+            .timeline-item { flex-direction: column !important; }
+            .timeline-marker { left: 30px; }
+            .timeline-content { margin: 0 0 0 60px; }
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white; }
+            .container { box-shadow: none; }
+            .hero { background: #667eea; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>🚀 Mobile App PROJECTS PROPOSAL</h1>
+                <div class="subtitle">Strategic Digital Transformation Initiatives</div>
+                <div class="date">📅 December 2025 | DevOps Department</div>
+            </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="section">
+            <h2 class="section-title">📋 Executive Summary</h2>
+            <p style="font-size: 18px; text-align: center; max-width: 900px; margin: 0 auto; line-height: 1.8;">
+                This proposal outlines three strategic IT initiatives designed to enhance operational efficiency, 
+                improve customer experience, and modernize our digital infrastructure. These projects align with 
+                our organization's digital transformation goals and will deliver measurable business value.
+            </p>
+
+            <!-- <div class="stats-grid" style="margin-top: 50px;">
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Strategic Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Expected Efficiency Gain</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Employees Impacted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Customers Served</div>
+                </div>
+            </div> -->
+        </div>
+
+        <!-- Project 1: Smart Attendance -->
+        <div class="section section-alt">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">📱</div>
+                    <div class="project-title">
+                        <h2>Smart Attendance System</h2>
+                        <div class="tagline">Mobile-Based Staff Attendance & HR Management</div>
+                    </div>
+                    <span class="status-badge status-new">📌 PROPOSED</span>
+                </div>
+
+                <div style="font-size: 18px; line-height: 1.8; margin-bottom: 30px;">
+                    <strong>🎯 Objective:</strong> Replace WhatsApp-based attendance tracking with a secure, fast, 
+                    and automated mobile system that improves accuracy and provides real-time HR visibility.
+                </div>
+
+                <h3 style="color: #667eea; font-size: 26px; margin: 30px 0 20px;">✨ Key Features</h3>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px; margin-bottom: 25px;">
+                    <h4 style="font-size: 20px; margin-bottom: 15px;">📲 Staff Mobile App</h4>
+                    <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                            <strong>🕐 Punch In/Out</strong><br>
+                            Quick and easy clock in/out
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                            <strong>🔐 Biometric Auth</strong><br>
+                            Fingerprint authentication
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                            <strong>🔢 PIN Code</strong><br>
+                            Alternative for non-biometric devices
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                            <strong>⚡ Real-Time</strong><br>
+                            Instant confirmation
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: white; border: 3px solid #667eea; padding: 25px; border-radius: 15px;">
+                    <h4 style="font-size: 20px; margin-bottom: 15px; color: #667eea;">👔 HR Management Dashboard</h4>
+                    <div class="features-grid">
+                        <div class="feature-box">
+                            <h4>Add/Remove Staff</h4>
+                            <p>Complete staff management control</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Attendance Reports</h4>
+                            <p>Daily, weekly, monthly reports</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Track Late/Early/Absent</h4>
+                            <p>Comprehensive attendance tracking</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Export Reports</h4>
+                            <p>PDF & Excel format support</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Monitoring</h4>
+                            <p>Attendance dashboard</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Analytics</h4>
+                            <p>Attendance patterns and insights</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 26px; margin: 40px 0 20px;">🎁 Benefits</h3>
+                <div class="benefits-container">
+                    <div class="benefit-card">
+                        <div class="icon">⚡</div>
+                        <h3>Faster Than WhatsApp</h3>
+                        <p>Instant punch in/out vs. manual messaging and tracking</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">🎯</div>
+                        <h3>More Accurate</h3>
+                        <p>Biometric authentication eliminates buddy punching and fraud</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">🔒</div>
+                        <h3>Secure & Reliable</h3>
+                        <p>Enterprise-grade security with encrypted data</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">📊</div>
+                        <h3>Monitoring</h3>
+                        <p>HR can monitor attendance instantly</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">✅</div>
+                        <h3>Zero Manual Errors</h3>
+                        <p>Automated system eliminates human mistakes</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">💼</div>
+                        <h3>Professional Experience</h3>
+                        <p>Modern employee experience with mobile-first approach</p>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 40px;">
+                    <h3>💡 Why This Matters</h3>
+                    <p style="font-size: 16px;">
+                        Current WhatsApp-based attendance is slow, error-prone, and unprofessional. This modern 
+                        solution provides instant accuracy, complete transparency, and positions us as a forward-thinking 
+                        organization that values both employee experience and HR efficiency.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 2: Foundr -->
+        <div class="section">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">📊</div>
+                    <div class="project-title">
+                        <h2>Foundr Executive Dashboard</h2>
+                        <div class="tagline">Real-Time Business Intelligence for Leadership</div>
+                    </div>
+                    <span class="status-badge status-paused">⏸️ PAUSED</span>
+                </div>
+
+                <div style="font-size: 18px; line-height: 1.8; margin-bottom: 30px;">
+                    <strong>🎯 Objective:</strong> Provide executive-level visibility across all departments and 
+                    service centers through consolidated dashboards, enabling data-driven strategic decision-making.
+                </div>
+
+                <div class="warning-box">
+                    <h3>Current Status: Project Paused</h3>
+                    <p style="font-size: 16px; line-height: 1.6;">
+                        <strong>Reason:</strong> Development has been halted due to lack of backend developer 
+                        resources to provide the necessary API integrations with our enterprise systems.<br><br>
+                        <strong>Impact:</strong> Executives currently lack real-time visibility into critical 
+                        business metrics across departments, leading to delayed decision-making and reliance on 
+                        manual reporting.
+                    </p>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 26px; margin: 30px 0 20px;">🎯 Core Dashboards</h3>
+
+                <div style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 30px; border-radius: 15px; margin-bottom: 25px;">
+                    <h4 style="font-size: 22px; color: #667eea; margin-bottom: 20px;">📈 Transactions Overview Dashboard</h4>
+                    <div class="features-grid">
+                        <div class="feature-box">
+                            <h4>Company-Wide Transactions</h4>
+                            <p>Total transaction volume and trends</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Department Breakdown</h4>
+                            <p>Per-department transaction analysis</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Growth Metrics</h4>
+                            <p>Daily, weekly, monthly, yearly comparisons</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Real-Time Updates</h4>
+                            <p>Live data synchronization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: white; border: 3px solid #764ba2; padding: 30px; border-radius: 15px; margin-bottom: 25px;">
+                    <h4 style="font-size: 22px; color: #764ba2; margin-bottom: 20px;">💼 Operational Dashboard</h4>
+                    <div class="features-grid">
+                        <div class="feature-box">
+                            <h4>Revenue Tracking</h4>
+                            <p>Total revenue with department breakdown</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Bonus Allocation</h4>
+                            <p>Performance bonuses and incentives</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Productivity Metrics</h4>
+                            <p>Output per employee and efficiency ratios</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Resource Utilization</h4>
+                            <p>Capacity and utilization rates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px;">
+                    <h4 style="font-size: 22px; margin-bottom: 20px;">👥 HR Dashboard</h4>
+                    <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                        <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px;">
+                            <strong>✅ Compliance Metrics</strong><br>
+                            Training completion & certifications
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px;">
+                            <strong>📊 Manager Performance</strong><br>
+                            Team ratings & goal achievement
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px;">
+                            <strong>👔 Employee Metrics</strong><br>
+                            Headcount, turnover, satisfaction
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px;">
+                            <strong>🎯 Recruitment Pipeline</strong><br>
+                            Hiring status & metrics
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 26px; margin: 40px 0 20px;">🎁 Expected Benefits</h3>
+                <div class="benefits-container">
+                    <div class="benefit-card">
+                        <div class="icon">⚡</div>
+                        <h3>Real-Time Visibility</h3>
+                        <p>Instant access to critical business metrics anytime, anywhere</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">🎯</div>
+                        <h3>Data-Driven Decisions</h3>
+                        <p>Make informed strategic decisions based on accurate, real-time data</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">📊</div>
+                        <h3>Unified View</h3>
+                        <p>All departments visible in one executive dashboard</p>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top:40px;">
+                    <h3>📌 Project Note</h3>
+                    <p>
+                        This project has already started and initial UI dashboards were completed.  
+                        Development is currently stopped due to the absence of a backend developer to expose
+                        secure APIs required for integration with internal enterprise systems.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 3: AlTwar-Center -->
+        <div class="section section-alt">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🎟️</div>
+                    <div class="project-title">
+                        <h2>AlTwar-Center App</h2>
+                        <div class="tagline">Smart Queue & Department Management System</div>
+                    </div>
+                    <span class="status-badge status-proposed">📌 PROPOSED</span>
+                </div>
+
+                <p style="font-size:18px; line-height:1.8;">
+                    <strong>🎯 Objective:</strong> Reduce crowding inside departments and improve customer flow
+                    by enabling customers to view live queues, book tokens remotely, and arrive only when
+                    their service time is near.
+                </p>
+
+                <h3 style="color:#667eea; font-size:26px; margin:30px 0 20px;">✨ Key Features</h3>
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <h4>User Registration</h4>
+                        <p>Secure login and customer profile</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Department Listing</h4>
+                        <p>View all company departments</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Live Queue Status</h4>
+                        <p>Real-time queue per department</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Token Booking</h4>
+                        <p>Reserve a queue token remotely</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Estimated Waiting Time</h4>
+                        <p>Calculated using service speed & volume</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Push Notifications</h4>
+                        <p>Token updates and reminders</p>
+                    </div>
+                </div>
+
+                <h3 style="color:#667eea; font-size:26px; margin:30px 0 20px;">🔄 How It Works</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">Customer logs into AlTwar-Center App</div>
+                        <div class="timeline-marker"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">Selects required department</div>
+                        <div class="timeline-marker"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">Views live queue & estimated time</div>
+                        <div class="timeline-marker"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">Books token remotely</div>
+                        <div class="timeline-marker"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">Arrives only when service time is near</div>
+                        <div class="timeline-marker"></div>
+                    </div>
+                </div>
+
+                <h3 style="color:#667eea; font-size:26px; margin:40px 0 20px;">🎁 Benefits</h3>
+                <div class="benefits-container">
+                    <div class="benefit-card">
+                        <div class="icon">🚶</div>
+                        <h3>Reduced Crowding</h3>
+                        <p>Less congestion inside departments</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">😊</div>
+                        <h3>Better Experience</h3>
+                        <p>Customers wait remotely, not physically</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">📈</div>
+                        <h3>Workload Planning</h3>
+                        <p>Departments manage demand efficiently</p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h3>Integration Check Required</h3>
+                    <p>
+                        Each department queue system must be reviewed to confirm feasibility and
+                        mobile integration capability.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 4: Dubai Hub Mobile App -->
+        <div class="section">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🌐</div>
+                    <div class="project-title">
+                        <h2>Dubai Hub Mobile App</h2>
+                        <div class="tagline">Customer-Focused Digital Services Platform</div>
+                    </div>
+                    <span class="status-badge status-proposed">📌 PROPOSED</span>
+                </div>
+
+                <p style="font-size:18px; line-height:1.8;">
+                    <strong>🎯 Objective:</strong> Deliver all Dubai Hub website services through a fast,
+                    modern, and user-friendly mobile application.
+                </p>
+
+                <h3 style="color:#667eea; font-size:26px; margin:30px 0 20px;">✨ Key Features</h3>
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <h4>All Services Mobile</h4>
+                        <p>Complete Dubai Hub services</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Modern UI/UX</h4>
+                        <p>Clean and intuitive experience</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Fast Navigation</h4>
+                        <p>Quicker than web browsing</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Notifications</h4>
+                        <p>Updates & service alerts</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Mobile Performance</h4>
+                        <p>Optimized for smartphones</p>
+                    </div>
+                </div>
+
+                <h3 style="color:#667eea; font-size:26px; margin:40px 0 20px;">🎁 Benefits</h3>
+                <div class="benefits-container">
+                    <div class="benefit-card">
+                        <div class="icon">📱</div>
+                        <h3>Mobile First</h3>
+                        <p>Most customers prefer mobile apps</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">🚀</div>
+                        <h3>Faster Access</h3>
+                        <p>Quick service availability</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="icon">💡</div>
+                        <h3>Stronger Presence</h3>
+                        <p>Enhanced digital engagement</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="cta-section">
+            <h2 style="font-size:36px;">📢 Management Approval Request</h2>
+            <p style="font-size:18px; max-width:800px; margin:20px auto;">
+                These initiatives support operational efficiency, customer satisfaction,
+                and executive visibility. Approval will allow phased implementation
+                aligned with strategic priorities.
+            </p>
+            <a class="cta-button">Perpared By : Atef Al-Madane</a>
+        </div>
+
+        <div class="footer">
+            © 2025 DevOps Department — Digital Transformation Proposal
+        </div>
+    </div>
+</body>
+</html>
